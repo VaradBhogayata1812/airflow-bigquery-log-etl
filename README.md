@@ -90,6 +90,7 @@ dags/
     ├── processed.sql     # derived fields: total bytes, OS, browser, extension
     └── star_schema.sql   # dimensions + fact + row-count quality gate
 docker/                   # Airflow image + entrypoint
+sample_logs/              # small anonymised sample, one file per log layout
 tests/                    # offline tests with sample IIS logs
 ```
 
@@ -108,6 +109,8 @@ docker run --env-file .env -p 8080:8080 \
   -v "$PWD/keys:/opt/airflow/keys:ro" log-etl
 # open http://localhost:8080 and trigger `log_etl_pipeline`
 ```
+
+To try the pipeline without your own logs, upload the two files in `sample_logs/`: 300 anonymised requests, one file per IIS layout. Client IPs are replaced with documentation addresses, and cookies, usernames, query strings and referrers are removed. The full raw logs are not published because they contain visitor data.
 
 Upload your raw `*.log` files to `gs://$RAW_BUCKET/$RAW_PREFIX`, then connect Power BI to the BigQuery dataset and use `fact_requests` with its three dimensions.
 

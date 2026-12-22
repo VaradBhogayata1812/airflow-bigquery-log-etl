@@ -9,3 +9,5 @@ service-account*.json
 data/
 logs/
 *.pbix
+# raw logs contain visitor IPs and cookies
+raw_logfiles/
